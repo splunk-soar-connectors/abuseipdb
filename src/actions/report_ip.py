@@ -14,11 +14,11 @@
 import ipaddress
 
 import httpx
-from soar_sdk.shims.phantom.install_info import is_onprem_broker_install
 from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import ActionOutput, ActionResult, OutputField
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import Param, Params
+from soar_sdk.shims.phantom.install_info import is_onprem_broker_install
 
 from ..asset import Asset
 from ..auth import create_auth

@@ -14,8 +14,8 @@
 from soar_sdk.app import App
 
 from .actions import register_actions
-from .actions.make_request import make_request
 from .actions.connectivity import test_connectivity
+from .actions.make_request import make_request
 from .asset import Asset
 
 

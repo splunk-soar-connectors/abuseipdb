@@ -13,10 +13,10 @@
 # limitations under the License.
 
 import httpx
-from soar_sdk.shims.phantom.install_info import is_onprem_broker_install
 from soar_sdk.abstract import SOARClient
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.logging import info
+from soar_sdk.shims.phantom.install_info import is_onprem_broker_install
 
 from ..asset import Asset
 from ..auth import create_auth

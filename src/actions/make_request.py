@@ -17,10 +17,10 @@ from typing import Any
 from urllib.parse import urlsplit
 
 import httpx
-from soar_sdk.shims.phantom.install_info import is_onprem_broker_install
 from soar_sdk.action_results import ActionResult, MakeRequestOutput
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import MakeRequestParams
+from soar_sdk.shims.phantom.install_info import is_onprem_broker_install
 
 from ..asset import Asset
 from ..auth import create_auth
