@@ -43,9 +43,7 @@ def get_proxy_options(url: str, *, broker_mode: bool) -> dict[str, Any]:
     if not broker_mode:
         return {}
     scheme = urlsplit(url).scheme.upper()
-    proxy = os.environ.get(f"ASSET_{scheme}_PROXY") or os.environ.get(
-        f"SOAR_{scheme}_PROXY"
-    )
+    proxy = os.environ.get(f"ASSET_{scheme}_PROXY") or os.environ.get(f"SOAR_{scheme}_PROXY")
     if not proxy:
         return {}
     # Reuse Requests' matching rules, including CIDR, just as the platform does.

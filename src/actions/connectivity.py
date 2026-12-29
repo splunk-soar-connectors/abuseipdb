@@ -35,9 +35,7 @@ def test_connectivity(soar: SOARClient, asset: Asset) -> None:
             auth=create_auth(asset.api_key),
             headers=headers,
             verify=get_tls_verification(),
-            **get_proxy_options(
-                f"{BASE_URL}/report", broker_mode=is_onprem_broker_install()
-            ),
+            **get_proxy_options(f"{BASE_URL}/report", broker_mode=is_onprem_broker_install()),
             timeout=asset.request_timeout,
             follow_redirects=True,
         ) as client:
@@ -47,9 +45,7 @@ def test_connectivity(soar: SOARClient, asset: Asset) -> None:
             f"Request timed out after {asset.request_timeout} seconds of network inactivity"
         ) from error
     except httpx.HTTPError as error:
-        raise ActionFailure(
-            f"Error Connecting to server. Details: {error!s}"
-        ) from error
+        raise ActionFailure(f"Error Connecting to server. Details: {error!s}") from error
 
     # A throttled request still passes connectivity. Persist the limitation in
     # the native UI progress stream; SDK warning-level logs are not UI messages.
@@ -58,9 +54,7 @@ def test_connectivity(soar: SOARClient, asset: Asset) -> None:
             error_response = response.json()
         except ValueError:
             error_response = {}
-        errors = (
-            error_response.get("errors", []) if isinstance(error_response, dict) else []
-        )
+        errors = error_response.get("errors", []) if isinstance(error_response, dict) else []
         details = (
             [
                 error["detail"].lower()
@@ -70,16 +64,13 @@ def test_connectivity(soar: SOARClient, asset: Asset) -> None:
             if isinstance(errors, list)
             else []
         )
-        if any(
-            "daily rate limit" in detail and "exceeded" in detail for detail in details
-        ):
+        if any("daily rate limit" in detail and "exceeded" in detail for detail in details):
             warning = (
                 "Warning: Connectivity test passed, but the daily report quota is exhausted. "
                 "Reporting is unavailable until the quota resets."
             )
         elif any(
-            "same ip address" in detail and "once in 15 minutes" in detail
-            for detail in details
+            "same ip address" in detail and "once in 15 minutes" in detail for detail in details
         ):
             warning = (
                 "Warning: Connectivity test passed, but the test report was rejected "
@@ -108,6 +99,4 @@ def test_connectivity(soar: SOARClient, asset: Asset) -> None:
     try:
         response.json()
     except ValueError as error:
-        raise ActionFailure(
-            f"Unable to parse JSON response. Error: {error!s}"
-        ) from error
+        raise ActionFailure(f"Unable to parse JSON response. Error: {error!s}") from error

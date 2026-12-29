@@ -35,9 +35,7 @@ def test_registered_timeout_failures_keep_parameters(
     if identifier == "lookup_ip":
         params = LookupIpParams(ip="192.0.2.1", request_timeout=timeout)
     elif identifier == "report_ip":
-        params = ReportIpParams(
-            ip="192.0.2.1", category_ids="1", request_timeout=timeout
-        )
+        params = ReportIpParams(ip="192.0.2.1", category_ids="1", request_timeout=timeout)
     else:
         params = MakeRequestParams(http_method="GET", endpoint="check", timeout=timeout)
     action = connector_app.get_actions()[identifier]
@@ -45,10 +43,7 @@ def test_registered_timeout_failures_keep_parameters(
     result = connector_app.actions_manager.get_results()[-1]
     assert result.get_param() == params.model_dump(by_alias=True)
     if timeout > 0:
-        assert (
-            "Request timed out after 1 seconds of network inactivity"
-            in result.get_message()
-        )
+        assert "Request timed out after 1 seconds of network inactivity" in result.get_message()
         assert len(configured_service["events"]) == 1
     else:
         assert "must be greater than zero" in result.get_message()
@@ -59,11 +54,7 @@ def test_registered_timeout_failures_keep_parameters(
 def test_connectivity_timeout(timeout, configured_service, soar):
     configured_service["response"]["delay"] = 2
     asset = Asset(api_key=TEST_API_KEY, request_timeout=timeout)
-    expected = (
-        "Request timed out after 1 seconds"
-        if timeout > 0
-        else "must be greater than zero"
-    )
+    expected = "Request timed out after 1 seconds" if timeout > 0 else "must be greater than zero"
     with pytest.raises(ActionFailure, match=expected):
         run_connectivity(soar, asset)
     assert len(configured_service["events"]) == (1 if timeout > 0 else 0)
@@ -87,9 +78,7 @@ def test_timeout_defaults_are_optional_in_sdk_models(connector_app):
     assert LookupIpParams(ip="192.0.2.1").request_timeout == 30
     assert ReportIpParams(ip="192.0.2.1", category_ids="1").request_timeout == 30
     for identifier in ("lookup_ip", "report_ip"):
-        parameters = connector_app.get_actions()[identifier].meta.model_dump()[
-            "parameters"
-        ]
+        parameters = connector_app.get_actions()[identifier].meta.model_dump()["parameters"]
         timeout = parameters["request_timeout"]
         assert timeout["default"] == 30
         assert timeout["required"] is False

@@ -62,9 +62,7 @@ def network_env():
 @pytest.fixture
 def loopback_service(tmp_path):
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    name = x509.Name(
-        [x509.NameAttribute(NameOID.COMMON_NAME, "AbuseIPDB local test CA")]
-    )
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "AbuseIPDB local test CA")])
     now = datetime.now(UTC)
     certificate = (
         x509.CertificateBuilder()
@@ -108,9 +106,7 @@ def loopback_service(tmp_path):
             self.send_response(200, "Connection established")
             self.end_headers()
             try:
-                self.connection = tls_context.wrap_socket(
-                    self.connection, server_side=True
-                )
+                self.connection = tls_context.wrap_socket(self.connection, server_side=True)
             except ssl.SSLError:
                 # The untrusted-CA tests deliberately reject this certificate.
                 self.close_connection = True

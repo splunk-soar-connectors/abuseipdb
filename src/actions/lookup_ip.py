@@ -67,21 +67,15 @@ class ReportOutput(ActionOutput):
     reporterCountryName: str | None = OutputField(
         example_values=["United States"], column_name="Reporter Country Name"
     )
-    reporterId: int | None = OutputField(
-        example_values=[29933], column_name="Reporter ID"
-    )
+    reporterId: int | None = OutputField(example_values=[29933], column_name="Reporter ID")
 
 
 class LookupIpData(ActionOutput):
     abuseConfidenceScore: int | None = OutputField(
         example_values=[0], column_name="Abuse Confidence Score"
     )
-    countryCode: str | None = OutputField(
-        example_values=["US"], column_name="Country Code"
-    )
-    countryName: str | None = OutputField(
-        example_values=["United States"], column_name="Country"
-    )
+    countryCode: str | None = OutputField(example_values=["US"], column_name="Country Code")
+    countryName: str | None = OutputField(example_values=["United States"], column_name="Country")
     domain: str | None = OutputField(cef_types=["domain", "url"], column_name="Domain")
     hostnames: list[str] | None = OutputField()
     ipAddress: str | None = OutputField(
@@ -93,19 +87,13 @@ class LookupIpData(ActionOutput):
     isPublic: bool | None = OutputField(column_name="Is Public")
     isTor: bool | None = OutputField()
     isWhitelisted: bool | None = OutputField()
-    isp: str | None = OutputField(
-        example_values=["Private IP Address LAN"], column_name="ISP"
-    )
+    isp: str | None = OutputField(example_values=["Private IP Address LAN"], column_name="ISP")
     lastReportedAt: str | None = OutputField(
         example_values=["2019-05-21T10:18:49+01:00"], column_name="Last Reported At"
     )
     reports: list[ReportOutput] | None = OutputField()
-    totalReports: int | None = OutputField(
-        example_values=[5], column_name="Total Reports"
-    )
-    usageType: str | None = OutputField(
-        example_values=["Reserved"], column_name="Usage Type"
-    )
+    totalReports: int | None = OutputField(example_values=[5], column_name="Total Reports")
+    usageType: str | None = OutputField(example_values=["Reserved"], column_name="Usage Type")
     numDistinctUsers: int | None = OutputField(example_values=[0])
 
 
@@ -127,9 +115,7 @@ def lookup_ip(
     # the SDK's ActionResult compatibility path only for expected failures.
     try:
         if params.request_timeout <= 0:
-            raise ActionFailure(
-                "The request_timeout parameter must be greater than zero"
-            )
+            raise ActionFailure("The request_timeout parameter must be greater than zero")
         try:
             ipaddress.ip_address(params.ip)
         except ValueError as error:
@@ -142,9 +128,7 @@ def lookup_ip(
                 auth=create_auth(asset.api_key),
                 headers=headers,
                 verify=get_tls_verification(),
-                **get_proxy_options(
-                    f"{BASE_URL}/check", broker_mode=is_onprem_broker_install()
-                ),
+                **get_proxy_options(f"{BASE_URL}/check", broker_mode=is_onprem_broker_install()),
                 timeout=params.request_timeout,
                 follow_redirects=True,
             ) as client:
@@ -154,9 +138,7 @@ def lookup_ip(
                 f"Request timed out after {params.request_timeout} seconds of network inactivity"
             ) from error
         except httpx.HTTPError as error:
-            raise ActionFailure(
-                f"Error Connecting to server. Details: {error!s}"
-            ) from error
+            raise ActionFailure(f"Error Connecting to server. Details: {error!s}") from error
 
         try:
             response.raise_for_status()
@@ -169,18 +151,12 @@ def lookup_ip(
         try:
             raw_response = response.json()
         except ValueError as error:
-            raise ActionFailure(
-                f"Unable to parse JSON response. Error: {error!s}"
-            ) from error
+            raise ActionFailure(f"Unable to parse JSON response. Error: {error!s}") from error
         if not isinstance(raw_response, dict):
             raise ActionFailure("Unable to parse JSON response.")
 
         raw_data = raw_response.get("data")
-        data = (
-            LookupIpData.model_validate(raw_data)
-            if isinstance(raw_data, dict)
-            else None
-        )
+        data = LookupIpData.model_validate(raw_data) if isinstance(raw_data, dict) else None
         if data:
             for report in data.reports or []:
                 report.categoriesDisplay = (

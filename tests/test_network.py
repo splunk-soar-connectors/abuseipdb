@@ -35,15 +35,11 @@ def test_broker_proxy_routing(scheme, proxy_source, network_env, loopback_servic
         verify=get_tls_verification(), **get_proxy_options(url, broker_mode=True)
     ) as client:
         assert client.get(url).status_code == 200
-    assert loopback_service["events"][-1]["path"] == (
-        url if scheme == "http" else "/probe"
-    )
+    assert loopback_service["events"][-1]["path"] == (url if scheme == "http" else "/probe")
 
 
 @pytest.mark.parametrize("bypass", ["127.0.0.0/8", "127.0.0.1", "*"])
-def test_broker_bypass_also_disables_ambient_proxy(
-    bypass, network_env, loopback_service
-):
+def test_broker_bypass_also_disables_ambient_proxy(bypass, network_env, loopback_service):
     network_env.update(
         {
             "ASSET_HTTP_PROXY": "http://127.0.0.1:1",

@@ -39,9 +39,7 @@ TEST_API_KEY = "offline-test-value"  # pragma: allowlist secret - local test val
         ),
     ],
 )
-def test_429_passes_and_emits_persistent_warning(
-    detail, expected, mocker, network_env, soar
-):
+def test_429_passes_and_emits_persistent_warning(detail, expected, mocker, network_env, soar):
     client = mocker.patch("src.actions.connectivity.httpx.Client")
     client.return_value.__enter__.return_value.post.return_value = httpx.Response(
         429,

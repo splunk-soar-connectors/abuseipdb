@@ -34,9 +34,7 @@ def action_case(request, connector_app):
         invalid = ReportIpParams(ip="invalid-ip", category_ids="1,3", comment="test")
     else:
         valid = MakeRequestParams(http_method="GET", endpoint="check")
-        invalid = MakeRequestParams(
-            http_method="GET", endpoint="https://example.invalid/check"
-        )
+        invalid = MakeRequestParams(http_method="GET", endpoint="https://example.invalid/check")
     return identifier, connector_app.get_actions()[identifier], valid, invalid
 
 
@@ -65,9 +63,7 @@ def test_registered_connection_failure_keeps_inputs(
     result = connector_app.actions_manager.get_results()[-1]
     assert result.get_status() is False
     assert result.get_param() == params.model_dump(by_alias=True)
-    expected = (
-        "Error Connecting" if failure == "untrusted_certificate" else "CA trust bundle"
-    )
+    expected = "Error Connecting" if failure == "untrusted_certificate" else "CA trust bundle"
     assert expected in result.get_message()
 
 
@@ -86,8 +82,7 @@ def test_registered_http_error_keeps_inputs_and_make_request_contract(
         assert status is True
         assert result.get_data()[0]["status_code"] == 422
         assert (
-            result.get_data()[0]["response_body"]
-            == configured_service["response"]["body"].decode()
+            result.get_data()[0]["response_body"] == configured_service["response"]["body"].decode()
         )
     else:
         assert status is False
@@ -99,9 +94,7 @@ def test_registered_failure_followed_by_success_keeps_each_input(
     action_case, connector_app, configured_service
 ):
     _, action, valid, invalid = action_case
-    configured_service["response"]["body"] = (
-        b'{"data":{"ipAddress":"192.0.2.1","reports":[]}}'
-    )
+    configured_service["response"]["body"] = b'{"data":{"ipAddress":"192.0.2.1","reports":[]}}'
     asset = Asset(api_key=TEST_API_KEY)
     assert action(invalid, asset=asset) is False
     assert action(valid, asset=asset) is True

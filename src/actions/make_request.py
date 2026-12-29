@@ -44,16 +44,12 @@ def make_request(params: MakeRequestParams, asset: Asset) -> MakeRequestOutput:
             try:
                 custom_headers = json.loads(params.headers)
             except json.JSONDecodeError as error:
-                raise ActionFailure(
-                    "The headers parameter must be a JSON object"
-                ) from error
+                raise ActionFailure("The headers parameter must be a JSON object") from error
             if not isinstance(custom_headers, dict) or any(
                 not isinstance(key, str) or not isinstance(value, str)
                 for key, value in custom_headers.items()
             ):
-                raise ActionFailure(
-                    "The headers parameter must contain string keys and values"
-                )
+                raise ActionFailure("The headers parameter must contain string keys and values")
             headers.update(
                 {
                     key: value
@@ -104,9 +100,7 @@ def make_request(params: MakeRequestParams, asset: Asset) -> MakeRequestOutput:
                     "headers": headers,
                 }
                 if params.body is not None:
-                    request_options["json" if body_as_json else "content"] = (
-                        request_body
-                    )
+                    request_options["json" if body_as_json else "content"] = request_body
                 response = client.request(
                     params.http_method,
                     endpoint.lstrip("/"),
@@ -123,9 +117,7 @@ def make_request(params: MakeRequestParams, asset: Asset) -> MakeRequestOutput:
             safe_error = str(error)
             if asset.api_key:
                 safe_error = safe_error.replace(asset.api_key, "[REDACTED]")
-            raise ActionFailure(
-                f"Error Connecting to server. Details: {safe_error}"
-            ) from error
+            raise ActionFailure(f"Error Connecting to server. Details: {safe_error}") from error
 
         response_body = response.text
         if asset.api_key:

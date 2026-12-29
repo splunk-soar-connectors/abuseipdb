@@ -61,8 +61,7 @@ def test_native_table_manifest(identifier, expected_columns):
     assert manifest["render"] == {"type": "table"}
     columns = [field for field in manifest["output"] if "column_name" in field]
     assert [
-        (field["column_name"], field["data_path"], field["column_order"])
-        for field in columns
+        (field["column_name"], field["data_path"], field["column_order"]) for field in columns
     ] == [
         (
             name,
@@ -111,9 +110,7 @@ def test_lookup_report_display_preserves_data(reports, configured_service, soar)
     configured_service["response"]["body"] = json.dumps(
         {"data": {"ipAddress": "192.0.2.1", "reports": reports}}
     ).encode()
-    output = lookup_ip(
-        LookupIpParams(ip="192.0.2.1"), soar, Asset(api_key=TEST_API_KEY)
-    )
+    output = lookup_ip(LookupIpParams(ip="192.0.2.1"), soar, Asset(api_key=TEST_API_KEY))
     assert output.data.ipAddress == "192.0.2.1"
     if reports is None:
         assert output.data.reports is None
@@ -125,7 +122,5 @@ def test_lookup_report_display_preserves_data(reports, configured_service, soar)
         assert report.categories == source.get("categories")
         expected = source.get("categories")
         assert report.categoriesDisplay == (
-            ", ".join(str(value) for value in expected)
-            if expected is not None
-            else None
+            ", ".join(str(value) for value in expected) if expected is not None else None
         )

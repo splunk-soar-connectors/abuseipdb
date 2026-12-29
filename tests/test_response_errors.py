@@ -50,9 +50,7 @@ TEST_API_KEY = "offline-test-value"  # pragma: allowlist secret - local test val
 def test_connectivity_429_passes_with_native_progress(
     body, expected, configured_service, connector_app, capsys
 ):
-    configured_service["response"].update(
-        status=429, body=body, headers={"Retry-After": "60"}
-    )
+    configured_service["response"].update(status=429, body=body, headers={"Retry-After": "60"})
     # Configure a real SDK asset and invoke its native connectivity wrapper.
     connector_app._asset = Asset(api_key=TEST_API_KEY)
     action = connector_app.get_actions()["test_connectivity"]
@@ -83,9 +81,7 @@ def test_connectivity_unknown_429_without_numeric_retry(
 
 
 @pytest.mark.parametrize("identifier", ["lookup_ip", "report_ip"])
-def test_regular_actions_still_fail_on_429(
-    identifier, configured_service, connector_app
-):
+def test_regular_actions_still_fail_on_429(identifier, configured_service, connector_app):
     configured_service["response"].update(status=429, body=b'{"errors":[]}')
     params = (
         LookupIpParams(ip="192.0.2.1")
@@ -127,9 +123,7 @@ def test_regular_actions_still_fail_on_429(
 def test_response_failure(
     identifier, status, content_type, body, expected_prefix, configured_service, soar
 ):
-    configured_service["response"].update(
-        status=status, content_type=content_type, body=body
-    )
+    configured_service["response"].update(status=status, content_type=content_type, body=body)
     asset = Asset(api_key=TEST_API_KEY)
     if identifier == "lookup":
         handler, arguments = lookup_ip, (LookupIpParams(ip="8.8.8.8"), soar, asset)
@@ -157,7 +151,6 @@ def test_response_failure(
         # formats them when setting the message.
         assert body.decode() in message.replace("{{", "{").replace("}}", "}")
     headers = {
-        key.lower(): value
-        for key, value in configured_service["events"][0]["headers"].items()
+        key.lower(): value for key, value in configured_service["events"][0]["headers"].items()
     }
     assert headers["accept"] == "application/json"

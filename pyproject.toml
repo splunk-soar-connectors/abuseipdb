@@ -48,8 +48,8 @@ testpaths = ["tests"]
 
 [tool.ruff]
 output-format = "full"  # <full|concise>
-fix = true
-target-version = "py313"
+line-length = 100
+target-version = "py39"
 
 [tool.ruff.lint]
 select = [
@@ -60,6 +60,7 @@ select = [
     "A",    # builtins
     "DTZ",  # datetime footguns
     "T10",  # breakpoints
+    "I",    # import sorting
     "ISC",  # implicit string concatenation
     "PT",   # pytest style
     "SIM",  # simplify

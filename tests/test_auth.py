@@ -24,9 +24,7 @@ def test_auth_sends_raw_configured_key_and_overrides_caller(header_name):
     headers = {"accept": "application/json", "X-Test": "preserved"}
     if header_name:
         headers[header_name] = "caller-value"
-    request = httpx.Request(
-        "GET", "https://api.abuseipdb.com/api/v2/check", headers=headers
-    )
+    request = httpx.Request("GET", "https://api.abuseipdb.com/api/v2/check", headers=headers)
 
     flow = create_auth("configured-test-value").sync_auth_flow(request)
     authenticated_request = next(flow)

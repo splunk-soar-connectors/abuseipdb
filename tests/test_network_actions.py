@@ -25,9 +25,7 @@ from src.asset import Asset
 TEST_API_KEY = "offline-test-value"  # pragma: allowlist secret - local test value
 
 
-@pytest.mark.parametrize(
-    "identifier", ["lookup", "report", "connectivity", "make_request"]
-)
+@pytest.mark.parametrize("identifier", ["lookup", "report", "connectivity", "make_request"])
 @pytest.mark.parametrize("ca_variable", ["REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"])
 def test_action_custom_ca_reaches_httpx(
     identifier, ca_variable, configured_service, network_env, soar
@@ -47,13 +45,10 @@ def test_action_custom_ca_reaches_httpx(
     elif identifier == "connectivity":
         assert run_connectivity(soar, asset) is None
     else:
-        output = make_request(
-            MakeRequestParams(http_method="GET", endpoint="check"), asset
-        )
+        output = make_request(MakeRequestParams(http_method="GET", endpoint="check"), asset)
         assert output.status_code == 200
     assert len(configured_service["events"]) == 1
     headers = {
-        key.lower(): value
-        for key, value in configured_service["events"][0]["headers"].items()
+        key.lower(): value for key, value in configured_service["events"][0]["headers"].items()
     }
     assert headers["key"] == TEST_API_KEY
